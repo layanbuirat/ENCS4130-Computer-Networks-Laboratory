@@ -1,0 +1,215 @@
+lab 9:
+
+configuring IPv6
+
+
+Router(config)#interface Fa0/1
+Router(config-if)# ipv6 address 2001:11AA::1/64
+
+no shutdown
+
+routing
+
+Router(config)#ipv6 unicast-routing
+
+
+static routing :
+
+ipv6 route (to-be-added network/64) (next-hop-interface) 
+
+
+rip routing :
+on the router
+Router(config)#ipv6 rip <RIP-ID> enable
+
+Router(config)#interface Fa0/0
+Router(config-if)#ipv6 rip id enable
+
+
+
+lab2:
+
+hostnames:
+config
+router(config) hostname RouterA
+RouterA(config)
+
+passwords:
+1. enable secret password
+
+in config write: enable secret "password"
+to get rid of it ? just type no enable secret
+
+2.set password on telnet or VTY 
+
+in config :
+line vty 0 4
+password "password"
+
+to test it : go to any pc connected to the router that just got configured and type telnet with one of the ips of the gateways on it
+
+telnet gateway
+
+3. console password 
+
+Router(config)#line con 0
+Router(config-line)#password 123
+Router(config-line)#login
+Router(config-line)#exit
+
+
+
+static routing :
+ip route <des-net> <mask> <nextHopAddress> on the other routers
+
+
+LAB3 
+
+DISTANCE VECTOR PROTOCOLS
+
+RIP: 
+15 hop count max
+in config write router rip
+network <directly connected networks ips>
+
+
+EIGRP:
+Autonoumus systems
+config mode : router EIGRP <AS>
+network <connected network ip>
+
+
+lab 4: 
+
+LINK STATE PROTOCOLS 
+OSPF :
+
+how to add loopback?
+
+in config :
+#interface loopback <loopback id>
+#ip address <ip> <subnet mask>
+
+how to configure OSPF ?
+in config mode: router ospf <ID> from 1 to
+#network <ip> <wild card> area <num>
+
+add connected networks
+
+sh ip protocols
+sh ip route
+
+bandwidth = 100Mb/cost = kb
+
+how to configure?
+choose the interface 
+int se0/0
+bandwidth in kb 
+
+lab5:
+
+in config mode :
+
+#router bgp <as of the router>
+#neighbour <ip of the neighbours interface> remote-as <as of remote neighbor>
+
+#redistribute ospf 1
+
+
+ospf ?
+
+router ospf <>
+network 
+
+redistribute bgp <as of the current router> subnets
+
+
+lab6:
+
+standard :
+
+out , closest to the destination
+1-99
+
+in config mode : access-list <access-list-num> <permit|deny> <ip network wild card>
+
+to add it to an interface :
+int fa0/0
+ip access-group <access-list-num> in/out
+
+extended :
+
+in , closeset to the source 
+100-199
+
+access-list <access-list-num> <permit|deny> <layer> host <source> host <des> eq <port num>
+access-list <num> permit ip any any
+
+
+lab7
+ 
+lab8
+
+
+trunk or access ports
+
+
+trunk if there is 2 switches or
+ between a router and a switch in case of ROS or
+layer three switch and ordinary switch
+
+
+on the switch config mode of an exact port:
+
+#switchport mode trunk
+
+on the switch config mode of an exact port:
+
+#switchport access VLAN <VLAN-NUMBER>
+
+PT-SWITCH-NM-1CFE
+
+SUB-interfaces on routers :
+
+config:
+#interface <type> <slot>/<port>.<subinterface-num(vlan num)>
+int fa0/0.10
+#encapsulation dotQ 10(vlan num)
+#ip address 192.x.10.1 255.255.255.0 
+
+so its the gate way of vlan 10
+
+
+create vlan on switch?
+config VLAN <num>
+
+
+#switchport access VLAN <VLAN-NUMBER>
+to assign thee vlan on a switchport
+
+
+
+multilayer switch:
+
+int fa0/0
+no switchport
+ip address <ip address> <subnet mask>
+
+
+we can add gateways to the MLS of the vlans
+
+switch config:# interface vlan <vlan number>
+
+#ip address <ip-address> <subnet mask>
+
+
+to add routing :
+ip routing
+
+trunk on mls :
+
+Switch(config)#interface Fa0/1
+Switch(config-if)#switchport trunk encapsulation dot1q
+Switch(config-if)#switchport mode trunk
+
+
